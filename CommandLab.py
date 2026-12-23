@@ -28,6 +28,8 @@ class CommandLabBot(commands.Bot):
             owner_ids=config.users.owner_ids,
         )
         self.status_index = 0
+        self._ready_once = False # 既に起動済みかっていうBotのメモ
+        self.start_notice_channel: discord.abc.Messageable | None = None # ついでに通知送信するチャンネルを保持させとくわね
 
     async def is_owner(self, user: User) -> bool:
         return user.id in config.users.owner_ids
@@ -64,19 +66,32 @@ class CommandLabBot(commands.Bot):
 
             @client.event
             async def on_ready():
+                if config.channels.komaken_bot_development_room is not None:
+                    client.start_notice_channel = await client.fetch_channel(
+                        config.channels.komaken_bot_development_room
+                    )
+
                 start_embed = discord.Embed(
-                    title="BOTが起動しました！",
-                    description="BOT has been started!",
-                    color=0xFFD700,
                     timestamp=datetime.now(),
                 )
 
-                logger.info("BOTが起動しました")
-                if config.channels.komaken_bot_development_room is not None:
-                    start_notice_channel = await client.fetch_channel(
-                        config.channels.komaken_bot_development_room
-                    )
-                    await start_notice_channel.send(embed=start_embed)
+                if client._ready_once: # 起動済みだったらメッセージが変化するよ～
+                    logger.info("再接続しました")
+                    start_embed.title = "BOTが再接続しました！"
+                    start_embed.description = "BOT has been reconnected!"
+                    start_embed.color = 0xFFA500
+
+                else:
+                    client._ready_once = True # 一回起動したって事をメモする
+
+                    logger.info("BOTが起動しました")
+                    start_embed.title = "BOTが起動しました！"
+                    start_embed.description = "BOT has been started!"
+                    start_embed.color = 0xFFD700
+
+
+                if client.start_notice_channel is not None: # 送信は一か所にまとめてしまう
+                    await client.start_notice_channel.send(embed=start_embed)
 
             @client.event
             async def on_message(message: discord.Message):
