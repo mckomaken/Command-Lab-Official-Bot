@@ -161,7 +161,7 @@ class CPresent(commands.Cog):
             color=discord.Color.green(),
             timestamp=datetime.now()
         )
-        sendch = self.bot.get_channel(config.channels.lottery)
+        sendch = self.bot.get_channel(config.channels.present)
         view = O_Oubo(self.bot)
         await sendch.send(embed=otosidama_embed, view=view)
 

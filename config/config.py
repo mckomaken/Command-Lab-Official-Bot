@@ -38,7 +38,7 @@ class Channels(BaseModel):
     invite: int  # 入所者チャンネル
     selfintroduction: int  # 自己紹介チャンネル
     role_set: int  # ロール設定チャンネル
-    lottery: int  # 抽選チャンネル
+    present: int  # プレゼント企画応募チャンネル
 
     question_channels: list[int] = []  # 質問チャンネルリスト
 
@@ -67,6 +67,7 @@ class Channels(BaseModel):
     attention_report: int  # 通報チャンネル
     cmdbot_log: int  # コマ研Botログチャンネル
     level_data: int  # レベルデータ送信チャンネル
+    lottery: int  # プレゼント企画応募確認チャンネル
 
     authentication: int  # 認証問い合わせチャンネル
 
