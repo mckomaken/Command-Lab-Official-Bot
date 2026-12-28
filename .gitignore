@@ -6,7 +6,9 @@ CMTK.txt
 _StartBot
 minecraft_data/
 *.db
-*.jer
+*.jar
+*.cmd
+ja_jp.json
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
