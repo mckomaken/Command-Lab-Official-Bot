@@ -72,6 +72,9 @@ class Channels(BaseModel):
 
     another: int  # その他チャンネル(未指定チャンネル)
 
+    bot_test_otosidama: int  # お年玉プレゼント企画チャンネル
+    bot_test_oubosyaitirann: int  # 抽選応募者一覧チャンネル
+
 
 class Categories(BaseModel):
     administrater: int  # 管理者カテゴリー

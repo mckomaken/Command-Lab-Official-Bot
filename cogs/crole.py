@@ -283,18 +283,13 @@ class CRole(commands.Cog):
         file_komakenimg1 = discord.File("assets/komakenimage1.png", filename="komakenimage1.png")
 
         await interaction.response.send_message("実行されました", ephemeral=True)
-        await interaction.channel.send(embed=role_embed)
-        await interaction.channel.send(embed=com_embed)
-        await interaction.channel.send(view=CRoleRankButtons())
-        await interaction.channel.send(embed=jebe_embed)
-        await interaction.channel.send(view=CRoleJEBEButtons())
-        await interaction.channel.send(embed=kisyu_embed)
-        await interaction.channel.send(view=CRolekisyuButtons())
-        await interaction.channel.send(embed=sen_embed)
-        await interaction.channel.send(view=CRoleAdButtons())
-        await interaction.channel.send(embed=hoka_embed)
-        await interaction.channel.send(view=CRoleOtherButtons())
-        await interaction.channel.send(file=file_komakenimg1)
+        await interaction.channel.send(embed=role_embed, silent=True)
+        await interaction.channel.send(embed=com_embed, view=CRoleRankButtons(), silent=True)
+        await interaction.channel.send(embed=jebe_embed, view=CRoleJEBEButtons(), silent=True)
+        await interaction.channel.send(embed=kisyu_embed, view=CRolekisyuButtons(), silent=True)
+        await interaction.channel.send(embed=sen_embed, view=CRoleAdButtons(), silent=True)
+        await interaction.channel.send(embed=hoka_embed, view=CRoleOtherButtons(), silent=True)
+        await interaction.channel.send(file=file_komakenimg1, silent=True)
 
 
 async def setup(bot: commands.Bot):
