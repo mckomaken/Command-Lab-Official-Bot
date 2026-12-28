@@ -326,3 +326,4 @@ async def setup(bot: commands.Bot):
     await bot.add_cog(CPresent(bot))
     bot.add_view(LOttery(bot))
     bot.add_view(PUtilottery(bot))
+    bot.add_view(O_Oubo(bot))
