@@ -12,6 +12,8 @@ class Rolenotice(commands.Cog):
     async def on_message(self, message: discord.Message):
         if isinstance(message.channel, discord.channel.DMChannel):
             return
+        elif message.guild.id != config.guild_id:
+            return
 
         if message.author.bot:
             return
