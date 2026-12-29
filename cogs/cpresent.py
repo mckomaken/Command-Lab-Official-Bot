@@ -149,13 +149,11 @@ class CPresent(commands.Cog):
         elif message.author.id != config.users.syunngiku:
             return
         elif message.content.startswith("!otosidama") and message.channel.id == config.channels.bot_test_otosidama:
-            pass
+            description = message.content.replace("!otosidama", "").strip()
         elif message.content.startswith("!komaken") and message.channel.id == config.channels.bot_test_otosidama:
-            pass
+            description = message.content.replace("!komaken", "").strip()
         else:
             return
-        description = message.content.replace("!otosidama", "").strip()
-        description = message.content.replace("!komaken", "").strip()
         otosidama_embed = discord.Embed(
             description=description.replace("\\n", "\n"),
             color=discord.Color.green(),
